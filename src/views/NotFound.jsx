@@ -3,17 +3,13 @@
 import React from 'react';
 import { Link, useNavigate } from '@/lib/router';
 import { Home, AlertTriangle, ArrowRight } from 'lucide-react';
-import SEO from '../components/SEO';
 
 const NotFound = () => {
     const navigate = useNavigate();
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] font-changa pb-24" dir="rtl">
-            <SEO
-                title="الصفحة غير موجودة | 404"
-                description="عذراً، الصفحة التي تبحث عنها غير موجودة في منصة فردوس."
-            />
+            
 
             <div className="bg-[#0f172a] text-white py-12 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-5" />

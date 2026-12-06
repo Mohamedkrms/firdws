@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
+
 import { Textarea } from "@/components/ui/textarea";
 
 function Ulama() {
@@ -176,20 +176,7 @@ function Ulama() {
 
         return (
             <div className={`min-h-screen bg-background pb-20 ${currentAudio ? 'pb-32' : ''}`}>
-                <SEO
-                    title={`${selectedScholar.name} - دروس ومحاضرات صوتية ومرئية استمع وحمل | فردوس`}
-                    description={`استمع وحمل دروس ومحاضرات الشيخ ${selectedScholar.name}. صوتيات mp3 وفيديوهات إسلامية بجودة عالية.`}
-                    keywords={`${selectedScholar.name}, دروس, محاضرات, صوتيات, mp3, فيديو, علماء, إسلام, استماع, تحميل`}
-                    url={`/ulama/${selectedScholar.slug || selectedScholar._id}`}
-                    schema={{
-                        "@context": "https://schema.org",
-                        "@type": "Person",
-                        "name": selectedScholar.name,
-                        "description": selectedScholar.description,
-                        "image": selectedScholar.image,
-                        "url": `https://firdws.com/ulama/${selectedScholar.slug || selectedScholar._id}`
-                    }}
-                />
+                
 
                 {/* Header */}
                 <div className="bg-[#0f172a] text-white py-12 px-4 shadow-[0_4px_20px_rgba(0,0,0,0.1)]">
@@ -639,19 +626,7 @@ function Ulama() {
     // ─────────────────────────────────────────────────────
     return (
         <div className={`min-h-screen bg-background pb-20 ${currentAudio ? 'pb-32' : ''}`}>
-            <SEO
-                title="دروس العلماء والمحاضرات الإسلامية - صوتيات mp3 وفيديو | فِردَوس"
-                description="استمع وحمل دروس ومحاضرات نخبة من العلماء والدعاة. صوتيات mp3 وفيديوهات إسلامية بجودة عالية مع إمكانية التحميل المباشر."
-                keywords="علماء, دروس إسلامية, محاضرات, صوتيات, mp3, فيديو, فقه, عقيدة, تفسير, حديث, استماع, تحميل, فِردَوس"
-                url="/ulama"
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "CollectionPage",
-                    "name": "دروس العلماء والمحاضرات الإسلامية",
-                    "description": "استمع لدروس ومحاضرات نخبة من العلماء والدعاة",
-                    "url": `https://firdws.com/ulama`
-                }}
-            />
+            
 
             {/* Header */}
             <div className="bg-[#0f172a] text-white py-12 px-4 shadow-[0_4px_20px_rgba(0,0,0,0.1)]">

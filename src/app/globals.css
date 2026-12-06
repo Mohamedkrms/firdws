@@ -202,3 +202,22 @@ h6 {
     padding-bottom: 3.75rem;
   }
 }
+/* Route navigation progress bar */
+@keyframes route-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.route-progress-bar {
+  animation: route-progress 1.1s ease-out forwards;
+}
+
+/* Page enter fade for smoother transitions */
+@keyframes page-enter {
+  from { opacity: 0.35; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: page-enter 260ms ease-out;
+}

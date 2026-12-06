@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Slider } from "@/components/ui/slider";
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
 
 // ─── Optimized Video Player Component ────────────────────────────────────────
 function VideoPlayer({ src, poster, title, type: videoType }) {
@@ -481,7 +480,6 @@ function YouTubePlayer({ videoId, thumbnail, title, scholarImage }) {
     );
 }
 
-
 // ─── Main UlamaItem Page ─────────────────────────────────────────────────────
 function UlamaItem() {
     const { scholarId, type, itemId } = useParams();
@@ -621,32 +619,7 @@ function UlamaItem() {
 
     return (
         <div className={`min-h-screen bg-background pb-24`} dir="rtl">
-            <SEO
-                title={isAudio
-                    ? `${item.title} - ${scholar.name} mp3 استمع وحمل | فِردَوس`
-                    : `${item.title} - ${scholar.name} شاهد الآن | فِردَوس`}
-                description={isAudio
-                    ? `استمع إلى ${item.title} للشيخ ${scholar.name}${item.category ? ` - ${item.category}` : ''} بجودة عالية مع إمكانية التحميل المباشر mp3.`
-                    : `شاهد ${item.title} للشيخ ${scholar.name}${item.category ? ` - ${item.category}` : ''}. دروس ومحاضرات إسلامية.`}
-                keywords={`${item.title}, ${scholar.name}, ${item.category || ''}, ${isAudio ? 'صوتيات, دروس, محاضرات, استماع, تحميل, mp3' : 'فيديو, دروس, محاضرات, مشاهدة'}, إسلام`}
-                url={`/ulama/${scholar.slug || scholarId}/${type}/${itemId}`}
-                type={isVideo ? 'video.other' : 'music.song'}
-                image={isVideo ? (item.thumbnail || scholar.image) : scholar.image}
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": isAudio ? "AudioObject" : "VideoObject",
-                    "name": item.title,
-                    "description": item.description || `${item.title} - ${scholar.name}`,
-                    "creator": {
-                        "@type": "Person",
-                        "name": scholar.name
-                    },
-                    ...(item.url && { "contentUrl": item.url }),
-                    ...(item.duration && { "duration": `PT${Math.floor(item.duration / 60)}M${item.duration % 60}S` }),
-                    ...(item.thumbnail && { "thumbnailUrl": item.thumbnail }),
-                    "url": `https://firdws.com/ulama/${scholar.slug || scholarId}/${type}/${itemId}`
-                }}
-            />
+            
 
             {/* Immersive Header */}
             <div className={`relative overflow-hidden bg-[#0f172a] text-white py-16 flex items-center min-h-[400px]`}>

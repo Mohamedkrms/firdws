@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
+
 import { Textarea } from "@/components/ui/textarea";
 
 const TYPE_CONFIG = {
@@ -175,27 +175,7 @@ function UlamaContent() {
 
     return (
         <div className={`min-h-screen bg-background pb-24`} dir="rtl">
-            <SEO
-                title={type === 'audios'
-                    ? `${config.label} - ${scholar.name} mp3 استمع وحمل | فِردوس`
-                    : type === 'videos'
-                        ? `${config.label} - ${scholar.name} شاهد الآن | فِردَوس`
-                        : `السيرة الذاتية - ${scholar.name} | فِردَوس`}
-                description={type === 'audios'
-                    ? `استمع وحمل جميع صوتيات الشيخ ${scholar.name} بجودة عالية mp3. دروس ومحاضرات إسلامية.`
-                    : type === 'videos'
-                        ? `شاهد جميع فيديوهات الشيخ ${scholar.name}. دروس ومحاضرات إسلامية مرئية.`
-                        : `السيرة الذاتية للشيخ ${scholar.name}. ${scholar.description || ''}`}
-                keywords={`${scholar.name}, ${config.label}, دروس, محاضرات, ${type === 'audios' ? 'صوتيات, mp3, استماع, تحميل' : type === 'videos' ? 'فيديو, مشاهدة' : 'سيرة ذاتية'}, إسلام`}
-                url={`/ulama/${scholar.slug || scholarId}/${type}`}
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": type === 'audios' ? "MusicPlaylist" : type === 'videos' ? "VideoGallery" : "AboutPage",
-                    "name": `${config.label} - ${scholar.name}`,
-                    "description": scholar.description,
-                    "url": `https://firdws.com/ulama/${scholar.slug || scholarId}/${type}`
-                }}
-            />
+            
 
             {/* Header */}
             <div className="relative overflow-hidden bg-[#0f172a] text-white py-16 flex items-center min-h-[300px]">

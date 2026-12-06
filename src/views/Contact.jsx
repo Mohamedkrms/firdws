@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { Mail, MessageSquare, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import SEO from '@/components/SEO';
 
 export default function Contact() {
     const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
@@ -23,12 +22,7 @@ export default function Contact() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-20" dir="rtl">
-            <SEO
-                title="تواصل معنا - فردوس | اتصل بنا للاقتراحات والملاحظات"
-                description="تواصل مع فريق فردوس للاقتراحات والملاحظات والمساهمة في تطوير المنصة"
-                keywords="تواصل معنا, اتصل بنا, فردوس, اقتراحات"
-                url="/contact"
-            />
+            
 
             {/* Hero */}
             <div className="bg-[#0f172a] text-white py-16 relative overflow-hidden">

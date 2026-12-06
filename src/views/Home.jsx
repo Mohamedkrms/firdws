@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { RECITERS_DATA } from '@/components/recitersdata';
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
 
 const CATEGORIES = [
     { id: 'all', label: 'الكل' },
@@ -48,12 +47,16 @@ function Home() {
     const recitersScrollRef = useRef(null);
     const topReciters = RECITERS_DATA.slice(0, 16);
     const [posts, setPosts] = useState([]);
+    const [postsLoading, setPostsLoading] = useState(true);
     const [activeCategory, setActiveCategory] = useState('all');
 
     useEffect(() => {
+        let active = true;
         cachedGet(`${API_URL}/api/posts?isBlog=true`, { ttlMs: 60_000 })
-            .then(data => setPosts((data || []).slice(0, 6)))
-            .catch(() => { });
+            .then(data => { if (active) setPosts((data || []).slice(0, 6)); })
+            .catch(() => { })
+            .finally(() => { if (active) setPostsLoading(false); });
+        return () => { active = false; };
     }, []);
 
     const scrollReciters = (dir) => {
@@ -63,18 +66,7 @@ function Home() {
 
     return (
         <div className="min-h-screen bg-[#f9fafb]">
-            <SEO
-                title="فردوس - القرآن الكريم والسنة النبوية | اقرأ واستمع وتدبر في آيات الله"
-                description="فردوس منصة إسلامية شاملة لقراءة القرآن الكريم كاملاً بالخط العثماني، الاستماع لأكثر من 100 قارئ، تصفح الأحاديث النبوية الصحيحة من الكتب الستة، مكتبة كتب إسلامية، إذاعات القرآن الكريم المباشرة، والمدونة الإسلامية"
-                keywords="فردوس, القرآن الكريم, السنة النبوية, استماع القرآن, قراءة القرآن اون لاين, تفسير القرآن, أحاديث نبوية, صحيح البخاري, صحيح مسلم, كتب إسلامية, إذاعة القرآن الكريم, تلاوات خاشعة, قراء القرآن"
-                url="/"
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "WebSite",
-                    "name": "فردوس",
-                    "url": "https://firdws.com/"
-                }}
-            />
+            
 
             {/* ═══ CATEGORY CHIPS ═══ */}
             <div className="sticky top-16 z-30 bg-[#f9fafb] border-b border-gray-200/80 px-4 py-2.5">
@@ -94,9 +86,6 @@ function Home() {
                     ))}
                 </div>
             </div>
-
-
-
 
             <div className="p-4 md:p-6 space-y-8">  {/* ═══ DAILY VERSE ═══ */}
                 {activeCategory === 'all' && (
@@ -249,7 +238,28 @@ function Home() {
                 )}
 
                 {/* ═══ BLOG POSTS ═══ */}
-                {posts.length > 0 && (activeCategory === 'all' || activeCategory === 'blog') && (
+                {postsLoading && (activeCategory === 'all' || activeCategory === 'blog') && (
+                    <section aria-busy="true" aria-label="جارٍ تحميل المقالات">
+                        <div className="flex items-center justify-between mb-4">
+                            <div className="h-6 w-40 rounded bg-slate-200 animate-pulse" />
+                            <div className="h-4 w-16 rounded bg-slate-200 animate-pulse" />
+                        </div>
+                        <div className="grid grid-cols-1 min-[1100px]:grid-cols-3 min-[1300px]:grid-cols-4 gap-4">
+                            {[0, 1, 2, 3].map(i => (
+                                <div key={i} className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+                                    <div className="h-40 bg-slate-100 animate-pulse" />
+                                    <div className="p-4 space-y-2">
+                                        <div className="h-4 w-3/4 rounded bg-slate-200 animate-pulse" />
+                                        <div className="h-3 w-full rounded bg-slate-100 animate-pulse" />
+                                        <div className="h-3 w-2/3 rounded bg-slate-100 animate-pulse" />
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
+
+                {!postsLoading && posts.length > 0 && (activeCategory === 'all' || activeCategory === 'blog') && (
                     <section>
                         <div className="flex items-center justify-between mb-4">
                             <h2 className="text-xl font-bold text-[#0f172a] flex items-center gap-2">
@@ -302,7 +312,6 @@ function Home() {
                         </div>
                     </section>
                 )}
-
 
             </div>
         </div>

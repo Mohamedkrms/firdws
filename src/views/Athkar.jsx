@@ -9,7 +9,7 @@ import {
     Volume2, Info
 } from 'lucide-react';
 import ADHKAR_DATA from '@/assets/adhkar.json';
-import SEO from '@/components/SEO';
+
 import { useAudio } from '@/context/AudioContext';
 
 const AUDIO_BASE_URL = 'https://www.hisnmuslim.com';
@@ -117,47 +117,7 @@ function Athkar() {
 
         return (
             <div className="min-h-screen bg-[#f8f9fa] pb-24 font-changa" dir="rtl">
-                <SEO
-                    title={`${categoryName} كاملة - حصن المسلم - فردوس`}
-                    description={`أذكار ${categoryName} مكتوبة من حصن المسلم. اقرأ واستمع إلى ${selectedCategory.array.length} ذكر مأثور مع عداد لتكرار الأذكار وفضل كل ذكر.`}
-                    keywords={`${categoryName}, حصن المسلم, أذكار المسلم, أدعية مأثورة, فردوس`}
-                    url={`/athkar/${encodeURIComponent(categoryName)}`}
-                    schema={{
-                        "@context": "https://schema.org",
-                        "@graph": [
-                            {
-                                "@type": "BreadcrumbList",
-                                "itemListElement": [{
-                                    "@type": "ListItem",
-                                    "position": 1,
-                                    "name": "الرئيسية",
-                                    "item": "https://firdws.com/"
-                                }, {
-                                    "@type": "ListItem",
-                                    "position": 2,
-                                    "name": "حصن المسلم",
-                                    "item": "https://firdws.com/athkar"
-                                }, {
-                                    "@type": "ListItem",
-                                    "position": 3,
-                                    "name": categoryName,
-                                    "item": `https://firdws.com/athkar/${encodeURIComponent(categoryName)}`
-                                }]
-                            },
-                            {
-                                "@type": "ItemList",
-                                "name": categoryName,
-                                "numberOfItems": selectedCategory.array.length,
-                                "itemListElement": selectedCategory.array.slice(0, 10).map((item, index) => ({
-                                    "@type": "ListItem",
-                                    "position": index + 1,
-                                    "name": item.text.slice(0, 100) + (item.text.length > 100 ? "..." : ""),
-                                    "description": item.notes || ""
-                                }))
-                            }
-                        ]
-                    }}
-                />
+                
 
                 {/* ─── HEADER ─── */}
                 <div className="bg-[#0f172a] text-white py-8 border-b border-white/10 relative overflow-hidden">
@@ -285,26 +245,7 @@ function Athkar() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24 font-changa" dir="rtl">
-            <SEO
-                title="حصن المسلم كامل - الأذكار والأوراد اليومية - فردوس"
-                description="حصن المسلم كامل للأذكار اليومية: أذكار الصباح والمساء، أذكار النوم، أذكار الصلاة، وأدعية مأثورة. تصفح الأذكار مع العداد وتنبيهات التكرار والصوت."
-                keywords="حصن المسلم, أذكار الصباح والمساء, أذكار اليوم والليلة, أدعية نبوية, أذكار النوم, أذكار الصلاة, فردوس"
-                url="/athkar"
-                schema={{
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [{
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "الرئيسية",
-                        "item": "https://firdws.com/"
-                    }, {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "حصن المسلم",
-                        "item": "https://firdws.com/athkar"
-                    }]
-                }}
-            />
+            
 
             {/* ─── HOME HEADER ─── */}
             <div className="bg-[#0f172a] text-white py-12 relative overflow-hidden">

@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUser, SignedIn, SignedOut, SignInButton } from "@/lib/clerkSafe";
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
 
 function getReadingTime(content) {
     if (!content) return 1;
@@ -205,25 +204,7 @@ export default function BlogPost() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24" dir="rtl">
-            <SEO
-                title={`${post.title} | المدونة الإسلامية - فردوس`}
-                description={post.content ? post.content.replace(/<[^>]*>?/gm, '').substring(0, 160) : `مقال: ${post.title}`}
-                keywords={`${post.tags ? post.tags.join(', ') : ''}, مدونة إسلامية, مقالات شرعية, ${post.author}`}
-                url={`/blog/${post.slug || post._id}`}
-                type="article"
-                image={post.imageUrl}
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "Article",
-                    "headline": post.title,
-                    "author": {
-                        "@type": "Person",
-                        "name": post.author
-                    },
-                    "datePublished": post.date,
-                    "image": post.imageUrl ? post.imageUrl : "https://firdws.com/logo.png"
-                }}
-            />
+            
 
             {/* Hero Header */}
             <div className={`relative overflow-hidden ${post.imageUrl ? 'min-h-[400px] md:min-h-[500px]' : 'py-16 md:py-24'} bg-[#0f172a] text-white flex items-end`}>

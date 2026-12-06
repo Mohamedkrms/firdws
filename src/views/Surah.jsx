@@ -17,7 +17,6 @@ import {
 import { useAudio } from '@/context/AudioContext';
 import { isGodName } from '@/utils/godNames';
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
 
 const POPULAR_RECITERS = [
     { id: 'mishary_rashid_alafasy', networkId: 'ar.alafasy', name: 'مشاري العفاسي', img: 'https://i.pinimg.com/564x/0a/40/9e/0a409ef09a55700877c20d7195fe9126.jpg' },
@@ -144,8 +143,6 @@ function Surah() {
         playTrack(track, allSurahs, reciterObj, currentIndex);
     };
 
-
-
     const handleVerseClick = (verse) => {
         const ayahNumber = verse.verse_key.split(':')[1];
         // On mobile/tablet: navigate directly to ayah page
@@ -229,28 +226,7 @@ function Surah() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24 font-changa" dir="rtl">
-            <SEO
-                title={`سورة ${surahName} مكتوبة كاملة - قراءة واستماع مع التفسير`}
-                description={`سورة ${surahName} مكتوبة كاملة بالتشكيل من المصحف برواية حفص عن عاصم، استمع واقرأ سورة ${surahName}`}
-                keywords={`سورة ${surahName}, القرآن الكريم, استماع سورة ${surahName}, سورة ${surahName} مكتوبة, تلاوة`}
-                url={`/surah/${surahId}`}
-                type="article"
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [{
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "الرئيسية",
-                        "item": "https://firdws.com/"
-                    }, {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": `سورة ${surahName}`,
-                        "item": `https://firdws.com/surah/${surahId}`
-                    }]
-                }}
-            />
+            
             {/* Top Navigation Bar */}
             <div className="bg-[#0f172a] text-white py-3 border-b border-white/10">
                 <div className="container mx-auto px-4 flex items-center justify-between text-sm">
@@ -291,7 +267,6 @@ function Surah() {
                         <p className="text-xs text-muted-foreground">رواية حفص عن عاصم</p>
                     </div>
 
-
                     <div className="bg-[#f97316] text-white rounded-xl shadow-md p-6 text-center max-[1100px]:hidden">
                         <h3 className="font-bold text-lg mb-4">تحميل السورة</h3>
                         <div className="space-y-2 text-sm">
@@ -305,7 +280,6 @@ function Surah() {
                             </Button>
                         </div>
                     </div>
-
 
                     {/* Quick Access / Index */}
                     <div className="bg-white rounded-xl shadow-sm border overflow-hidden max-[1100px]:hidden">
@@ -422,8 +396,6 @@ function Surah() {
                         </div>
                     </div>
 
-
-
                     {/* Quran Text Card */}
                     <div className="bg-white rounded-xl shadow-sm border overflow-hidden relative">
                         <div className="bg-[#0f172a] text-white py-4 text-center relative overflow-hidden">
@@ -528,7 +500,6 @@ function Surah() {
                         </div>
                     </div>
 
-
                     {/* Quick Access / Index */}
                     <div className="bg-white rounded-xl shadow-sm border overflow-hidden min-[1100px]:hidden">
                         <div className="bg-gray-50 p-3 border-b font-bold text-sm">تصفح القرآن</div>
@@ -545,8 +516,6 @@ function Surah() {
                             ))}
                         </div>
                     </div>
-
-
 
                     {/* Info Block (Seo/Context) */}
                     <div className="grid md:grid-cols-2 gap-4">
@@ -570,8 +539,6 @@ function Surah() {
 
                 </div>
             </div>
-
-
 
             {/* Tafsir Modal */}
             <Dialog open={!!selectedVerse} onOpenChange={(open) => !open && setSelectedVerse(null)}>

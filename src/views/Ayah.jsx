@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, BookOpen, Home, Copy, Share2, Check, Externa
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
+
 import { useAudio } from '@/context/AudioContext';
 import { isGodName } from '@/utils/godNames';
 
@@ -218,27 +218,7 @@ function Ayah() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24" dir="rtl">
-            <SEO
-                title={seoTitle}
-                description={seoDescription}
-                keywords={`سورة ${surahName}, الآية ${ayahNum}, القرآن الكريم, تفسير, قراءة القرآن, ${surahName}, ayah ${ayahNum}, surah ${surahNum}, quran`}
-                url={`/surah/${surahNum}/${ayahNum}`}
-                type="article"
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "Article",
-                    "headline": `سورة ${surahName} - الآية ${ayahNum}`,
-                    "description": seoDescription,
-                    "mainEntityOfPage": {
-                        "@type": "WebPage",
-                        "@id": `https://firdws.com/surah/${surahNum}/${ayahNum}`
-                    },
-                    "isPartOf": {
-                        "@type": "Book",
-                        "name": "القرآن الكريم"
-                    }
-                }}
-            />
+            
 
             {/* Header */}
             <div className="bg-[#0f172a] text-white py-14 md:py-20 relative overflow-hidden">

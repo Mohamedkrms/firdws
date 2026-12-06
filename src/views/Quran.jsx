@@ -10,7 +10,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { RECITERS_DATA } from '@/components/recitersdata';
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
 
 function Quran() {
     const [surahs, setSurahs] = useState([]);
@@ -117,18 +116,7 @@ function Quran() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-20">
-            <SEO
-                title="القرآن الكريم مكتوب كاملاً - فهرس جميع السور مع التفسير والاستماع"
-                description="تصفح واقرأ القرآن الكريم كاملاً بالخط العثماني الواضح، فهرس ١١٤ سورة مع التفسير من أمهات كتب التفسير والاستماع بصوت أشهر القراء مثل عبد الباسط وماهر المعيقلي والسديس"
-                keywords="القرآن الكريم مكتوب, قراءة القرآن اون لاين, فهرس السور, سورة البقرة, سورة الفاتحة, تفسير القرآن, القرآن بالخط العثماني, استماع القرآن, تلاوة, قراء القرآن"
-                url="/quran"
-                schema={{
-                    "@type": "CollectionPage",
-                    "name": "فهرس سور القرآن الكريم",
-                    "description": "تصفح جميع سور القرآن الكريم الـ ١١٤ مع إمكانية القراءة والاستماع والتفسير",
-                    "url": "https://firdws.com/quran"
-                }}
-            />
+            
             {/* Header / Hero Section (Navy) */}
             <div className="bg-[#0f172a] text-white py-12 relative overflow-hidden">
                 <div className="container mx-auto px-4 text-center relative z-10">
@@ -166,8 +154,6 @@ function Quran() {
 
             <div className="container mx-auto px-4 -mt-6 mt-12">
                 <div className="grid grid-cols-1 min-[1100px]:grid-cols-4 gap-6">
-
-
 
                     {/* Main Content (Surah Grid) */}
                     <div className="lg:col-span-3">

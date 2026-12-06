@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from '@/lib/router';
 import { ArrowRight, BookOpen, Download, User, Layers, FileText, Share2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
-import SEO from '@/components/SEO';
+
 import BOOKS_DATA from '../components/Booksdata';
 
 export default function BookDetails() {
@@ -26,27 +26,7 @@ export default function BookDetails() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24 font-changa" dir="rtl">
-            <SEO
-                title={`كتاب ${book.title} - تحميل وقراءة`}
-                description={book.description.substring(0, 150) + '...'}
-                keywords={`كتاب ${book.title}, ${book.author}, تحميل ${book.title} pdf, قراءة كتب إسلامية`}
-                url={`/books/${book.id}`}
-                image={book.cover}
-                type="book"
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "Book",
-                    "name": book.title,
-                    "author": {
-                        "@type": "Person",
-                        "name": book.author
-                    },
-                    "numberOfPages": book.pages,
-                    "inLanguage": "ar",
-                    "description": book.description,
-                    "image": book.cover
-                }}
-            />
+            
 
             {/* Header Area */}
             <div className="bg-[#0f172a] pt-8 pb-32 text-white relative">

@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { HADITH_BOOKS, getBookById, getSectionName } from '@/utils/sunnahData';
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
 
 const BASE_URL = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions';
 
@@ -50,24 +49,11 @@ function extractMatn(text) {
 // Fetch hadith takhrij + sharh via server proxy (Dorar.net)
 // Code removed since it's now handled by the dedicated hadith page
 
-
 // ─── /sunnah — Books List ────────────────────────────────────────────────────
 export function SunnahHome() {
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24 font-changa" dir="rtl">
-            <SEO
-                title="السنة النبوية - استعرض الأحاديث الصحيحة من الكتب الستة مع الشرح من الدرر السنية"
-                description="تصفح وابحث في أحاديث النبي محمد صلى الله عليه وسلم من أشهر مصادر السنة النبوية الشريفة والكتب الستة (البخاري، مسلم، أبو داود، الترمذي، النسائي، ابن ماجه) مع الشروح والتخريج الكامل."
-                keywords="أحاديث, السنة النبوية, البخاري, مسلم, الكتب الستة, حديث نبوي, شروح الحديث, تخريج الأحاديث, الدرر السنية, الأحاديث الصحيحة"
-                url="/sunnah"
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "CollectionPage",
-                    "name": "السنة النبوية - استعرض الأحاديث الصحيحة من الكتب الستة مع الشرح",
-                    "description": "تصفح وابحث في أحاديث النبي محمد صلى الله عليه وسلم من الكتب الستة مع الشروح والتخريج.",
-                    "url": "https://firdws.com/sunnah"
-                }}
-            />
+            
             <div className="bg-[#0f172a] text-white py-12 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-5" />
                 <div className="container mx-auto px-4 text-center relative z-10">
@@ -150,20 +136,7 @@ export function SunnahBook() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24 font-changa" dir="rtl">
-            <SEO
-                title={`قراءة أحاديث ${book.name} كاملة - السنة النبوية`}
-                description={book.description || `تصفح وقراءة أبواب وأحاديث ${book.name} كاملة مع تفاصيل الشرح ورتبة الحديث والتخريج العلمي الموثق.`}
-                keywords={`${book.name}, أحاديث, حديث, السنة النبوية, صحيح البخاري, صحيح مسلم, سنن, أبواب ${book.name}`}
-                url={`/sunnah/${book.id}`}
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "Book",
-                    "name": book.name,
-                    "description": book.description || `تصفح وقراءة أحاديث ${book.name} كاملة مع تفاصيل الشرح وتخريج الأحاديث.`,
-                    "numberOfPages": sections.length,
-                    "inLanguage": "ar"
-                }}
-            />
+            
             <div className="bg-[#0f172a] text-white py-6 border-b border-white/10">
                 <div className="container mx-auto px-4">
                     <Link to="/sunnah" className="flex items-center gap-2 text-gray-400 hover:text-white text-sm mb-3 transition-colors w-fit">
@@ -296,18 +269,7 @@ export function SunnahSection() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24 font-changa" dir="rtl">
-            <SEO
-                title={`أحاديث ${sectionName} من ${book.name} مع التخريج والشرح`}
-                description={`اقرأ جميع أحاديث ${sectionName} المُخرجة من ${book.name}. نوفر لك الأحاديث الشريفة مع الشروحات الوافية وخلاصة حكم المحدث من موقع الدرر السنية.`}
-                keywords={`${sectionName}, ${book.name}, باب ${sectionName}, حديث, شرح أحاديث, تخريج الحديث, صحة الحديث`}
-                url={`/sunnah/${book.id}/${sectionNum}`}
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "WebPage",
-                    "name": `أحاديث ${sectionName} من ${book.name}`,
-                    "description": `اقرأ جميع أحاديث ${sectionName} المُخرجة من ${book.name} مع الشرح وخلاصة حكم المحدث.`
-                }}
-            />
+            
             <div className="bg-[#0f172a] text-white py-6 border-b border-white/10">
                 <div className="container mx-auto px-4">
                     {/* Breadcrumb */}

@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { HADITH_BOOKS, getBookById, getSectionName } from '@/utils/sunnahData';
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
 
 const BASE_URL = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions';
 
@@ -178,23 +177,7 @@ export default function SunnahHadith() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24 font-changa" dir="rtl">
-            <SEO
-                title={seoTitle}
-                description={seoDescription}
-                keywords={`حديث ${hadith.arabicnumber || hadith.hadithnumber}, ${book.name}, ${sectionName}, شرح حديث, تخريج الحديث, السنة النبوية`}
-                url={`/sunnah/${bookId}/${sectionId}/${hadithNumber}`}
-                type="article"
-                schema={{
-                    "@context": "https://schema.org",
-                    "@type": "Article",
-                    "headline": `حديث ${hadith.arabicnumber || hadith.hadithnumber} من ${book.name}`,
-                    "description": seoDescription,
-                    "mainEntityOfPage": {
-                        "@type": "WebPage",
-                        "@id": `https://firdws.com/sunnah/${bookId}/${sectionId}/${hadithNumber}`
-                    }
-                }}
-            />
+            
 
             {/* Header */}
             <div className="bg-[#0f172a] text-white py-14 md:py-20 relative overflow-hidden">

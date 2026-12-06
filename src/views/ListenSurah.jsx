@@ -8,7 +8,7 @@ import { useAudio } from '@/context/AudioContext';
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
+
 import { RECITERS_DATA } from '@/components/recitersdata';
 
 function ListenSurah() {
@@ -130,12 +130,7 @@ function ListenSurah() {
 
     return (
         <div className={`min-h-screen bg-background pb-24`} dir="rtl">
-            <SEO
-                title={`سورة ${targetSurah.name_arabic} بصوت القارئ ${selectedReciter.name} - mp3 استمع وحمل`}
-                description={`استمع إلى سورة ${targetSurah.name_arabic} كاملة بصوت القارئ ${selectedReciter.name} بجودة عالية مع إمكانية التحميل المباشر للـ MP3.`}
-                keywords={`سورة ${targetSurah.name_arabic}, ${selectedReciter.name}, تلاوة, قرآن, استماع, تحميل, mp3`}
-                url={`/listen/${reciterId}/${surahId}`}
-            />
+            
 
             {/* Custom Header / Player Area */}
             <div className={`relative overflow-hidden bg-[#0f172a] text-white py-16 flex items-center min-h-[400px]`}>

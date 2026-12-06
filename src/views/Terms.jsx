@@ -1,17 +1,11 @@
 'use client';
 
-import SEO from '@/components/SEO';
 import { FileText } from 'lucide-react';
 
 export default function Terms() {
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-20" dir="rtl">
-            <SEO
-                title="شروط الاستخدام - فردوس"
-                description="شروط وأحكام استخدام منصة فردوس للقرآن الكريم والسنة النبوية."
-                keywords="شروط الاستخدام, الشروط والأحكام, فردوس"
-                url="/terms"
-            />
+            
 
             {/* Hero */}
             <div className="bg-[#0f172a] text-white py-16 relative overflow-hidden">

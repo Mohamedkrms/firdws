@@ -2,7 +2,6 @@
 
 import { Link } from '@/lib/router';
 import { Book, Headphones, Tv, ScrollText, Library, GraduationCap, Heart, Globe, Users, Code, Star } from 'lucide-react';
-import SEO from '@/components/SEO';
 
 const FEATURES = [
     { icon: Book, title: 'القرآن الكريم', desc: 'قراءة القرآن كاملاً بالخط العثماني مع التفسير والتلاوة' },
@@ -23,12 +22,7 @@ const STATS = [
 export default function About() {
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-20" dir="rtl">
-            <SEO
-                title="عن فردوس - منصة إسلامية شاملة للقرآن والسنة"
-                description="تعرف على منصة فردوس الإسلامية الشاملة - مشروع مفتوح المصدر لخدمة القرآن الكريم والسنة النبوية"
-                keywords="عن فردوس, منصة إسلامية, مشروع قرآني, مفتوح المصدر"
-                url="/about"
-            />
+            
 
             {/* Hero */}
             <div className="bg-[#0f172a] text-white py-16 relative overflow-hidden">

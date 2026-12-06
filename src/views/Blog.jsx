@@ -7,7 +7,7 @@ import { PenLine, User, Loader2, MessageCircle, LogIn, CheckCircle2, ChevronDown
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { API_URL } from '@/config';
-import SEO from '@/components/SEO';
+
 import {
     Dialog,
     DialogContent,
@@ -415,7 +415,6 @@ function Blog() {
         }
     };
 
-
     const filteredBlogPosts = blogPosts.filter(post =>
         (post.title?.includes(searchQuery) || post.content?.includes(searchQuery) || post.author?.includes(searchQuery))
     );
@@ -483,12 +482,7 @@ function Blog() {
             </Dialog>
 
             <div className="min-h-screen bg-[#f8f9fa] pb-24" dir="rtl">
-                <SEO
-                    title="المدونة الإسلامية - مقالات علمية وتأصيلات شرعية | فردوس"
-                    description="مقالات علمية وتأصيلات منهجية في العقيدة والفقه والحديث والتفسير والسيرة النبوية من إدارة موقع فردوس"
-                    keywords="مدونة إسلامية, مقالات شرعية, عقيدة, فقه, حديث, تفسير, سيرة نبوية, فردوس"
-                    url="/blog"
-                />
+                
 
                 {/* Hero Header */}
                 <div className="bg-[#0f172a] text-white py-16 md:py-20 relative overflow-hidden">

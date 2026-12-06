@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import PageLoader from '@/components/PageLoader';
 import View from '@/views/AdminUlama';
 import AdminRoute from '@/components/AdminRoute';
 
@@ -9,7 +10,7 @@ export const metadata = {
 
 export default function Page() {
     return (
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoader />}>
             <AdminRoute>
                 <View />
             </AdminRoute>

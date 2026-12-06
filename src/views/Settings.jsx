@@ -6,7 +6,7 @@ import { Settings as SettingsIcon, Play, ExternalLink, LogIn } from 'lucide-reac
 import { useAudio } from '@/context/AudioContext';
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
-import SEO from '@/components/SEO';
+
 import {
     Card,
     CardContent,
@@ -40,7 +40,7 @@ export default function Settings() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-24 font-changa" dir="rtl">
-            <SEO title="الإعدادات | فردوس" />
+            
 
             <div className="bg-[#0f172a] text-white py-12 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-5" />

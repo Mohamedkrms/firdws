@@ -1,17 +1,11 @@
 'use client';
 
-import SEO from '@/components/SEO';
 import { ShieldCheck } from 'lucide-react';
 
 export default function Privacy() {
     return (
         <div className="min-h-screen bg-[#f8f9fa] pb-20" dir="rtl">
-            <SEO
-                title="سياسة الخصوصية - فردوس"
-                description="سياسة الخصوصية لمنصة فردوس للقرآن الكريم والسنة النبوية."
-                keywords="سياسة الخصوصية, الخصوصية, فردوس"
-                url="/privacy"
-            />
+            
 
             {/* Hero */}
             <div className="bg-[#0f172a] text-white py-16 relative overflow-hidden">
