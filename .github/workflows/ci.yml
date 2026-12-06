@@ -1,43 +1,27 @@
-name: Ajr Web App CI/CD
+name: Firdaws CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
 
 jobs:
-  build-and-test:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
 
-    - name: Install Backend Dependencies
-      run: |
-        cd server
-        npm install
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Install Frontend Dependencies
-      run: |
-        cd client
-        npm install
-
-    # Placeholder for tests
-    # - name: Run Tests
-    #   run: npm test
-
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v2
-
-    - name: Build Backend Docker Image
-      run: docker build -t quran-server ./server
-
-    - name: Build Frontend Docker Image
-      run: docker build -t quran-client ./client
+      - name: Build
+        run: npm run build
