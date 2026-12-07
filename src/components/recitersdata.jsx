@@ -1,5 +1,3 @@
-'use client';
-
 const RECITERS_DATA = [
     { id: 65, slug: 'maher_256', name: 'ماهر المعيقلى', img: 'https://ik.imagekit.io/ajr/reciters/image.png?tr=w-100,h-100,c-at_max,f-auto,q-40' },
 

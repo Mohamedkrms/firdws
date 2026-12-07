@@ -17,6 +17,7 @@ export function baseMetadata({
     noindex = false,
 }) {
     const siteTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | القرآن الكريم والسنة النبوية`;
+    const imageUrl = image && /^https?:\/\//.test(image) ? image : `${DOMAIN}${image || '/logo.png'}`;
     return {
         title: siteTitle,
         description,
@@ -30,14 +31,14 @@ export function baseMetadata({
             url: `${DOMAIN}${url}`,
             title: siteTitle,
             description,
-            images: [{ url: `${DOMAIN}${image}`, width: 1200, height: 630, alt: `${SITE_NAME} - القرآن الكريم` }],
+            images: [{ url: imageUrl, width: 1200, height: 630, alt: `${SITE_NAME} - القرآن الكريم` }],
         },
         twitter: {
             card: 'summary_large_image',
             site: SITE_NAME,
             title: siteTitle,
             description,
-            images: [`${DOMAIN}${image}`],
+            images: [imageUrl],
         },
         ...(schema ? { other: { 'application/ld+json': JSON.stringify({ '@context': 'https://schema.org', ...schema }) } } : {}),
     };

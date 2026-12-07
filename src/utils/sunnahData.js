@@ -1,5 +1,3 @@
-'use client';
-
 // Arabic section names for each hadith book
 // Keyed by book ID, then section number (1-indexed)
 
