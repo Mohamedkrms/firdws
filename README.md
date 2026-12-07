@@ -57,25 +57,28 @@ Deep dive into Islamic sciences by following specific teachers in the "Scholars"
 
 ## 🛠️ Environment Setup
 
-Before running the application, you need to set up your environment variables:
+Firdaws is a single full-stack **Next.js** app. Copy the environment template and fill in your values:
 
-### 1. Server Environment
-- Navigate to the `server` directory.
-- Copy `.env.example` to a new file named `.env`.
-- Fill in your MongoDB URI, Gemini API Key, and ImageKit credentials.
+```bash
+cp .env.example .env.local
+```
 
-### 2. Client Environment
-- Navigate to the `client` directory.
-- Copy `.env.example` to a new file named `.env`.
-- Fill in your Clerk Publishable Key and ImageKit Public Key.
+- `MONGO_URI` — MongoDB Atlas connection string (required for persistence).
+- `ADMIN_EMAIL` + `NEXT_PUBLIC_ADMIN_EMAIL` — admin access.
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` — optional, enables sign-in.
+- `IMAGEKIT_PRIVATE_KEY`, `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT`, `NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY` — optional, enables media upload.
+- Leave `NEXT_PUBLIC_API_URL` empty so `/api/*` uses the same domain.
+
+See **[SERVERLESS.md](./SERVERLESS.md)** for the full Vercel + MongoDB Atlas deployment guide.
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React.js, Vite, Tailwind CSS (Lucide Icons)
-- **Backend**: Node.js, Express
-- **Database**: MongoDB
-- **Containerization**: Docker & Docker Compose
-- **State Management**: Context API
+- **Framework**: Next.js (App Router), React 19
+- **Frontend**: Tailwind CSS 4, Radix UI, Lucide Icons
+- **API**: Next.js Route Handlers (`/api/*`) reusing `backend/app.mjs`
+- **Database**: MongoDB Atlas via Mongoose
+- **Auth**: Clerk (optional)
+- **Deployment**: Vercel (one project, one domain)
 
 ## 💻 Local Development
 
@@ -85,13 +88,19 @@ Before running the application, you need to set up your environment variables:
    cd firdws
    ```
 
-2. **Run with Docker**:
+2. **Install and configure**:
    ```bash
-   docker-compose up --build
+   npm install
+   cp .env.example .env.local
    ```
 
-3. **Access the app**:
-   Open your browser and navigate to `http://localhost:5173`.
+3. **Run the app**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Access the app**:
+   Open your browser and navigate to `http://localhost:3000`.
 
 ## 🤝 Contributing
 
