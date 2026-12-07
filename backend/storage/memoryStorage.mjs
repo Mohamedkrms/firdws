@@ -15,13 +15,9 @@ function makeSlug(text, fallback = 'item') {
     return cleaned || fallback;
 }
 
-const DEFAULT_STATE = () => ({
-    bookmarks: [],
-    posts: [],
-    replies: [],
-    categories: [],
-    livestreams: [],
-    ulama: [
+// Default scholars, shared with the MongoDB adapter so a fresh Atlas database
+// is seeded with the same content the in-memory/local mode shows.
+export const DEFAULT_ULAMA = [
         {
             _id: 'uthaymeen000000000000001',
             name: 'الشيخ محمد بن صالح العثيمين',
@@ -57,7 +53,15 @@ const DEFAULT_STATE = () => ({
             videos: [],
             date: new Date().toISOString(),
         },
-    ],
+];
+
+const DEFAULT_STATE = () => ({
+    bookmarks: [],
+    posts: [],
+    replies: [],
+    categories: [],
+    livestreams: [],
+    ulama: DEFAULT_ULAMA.map((u) => JSON.parse(JSON.stringify(u))),
 });
 
 let memoryState = null;

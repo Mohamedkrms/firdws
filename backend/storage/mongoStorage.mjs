@@ -1,7 +1,9 @@
 // Serverless-safe MongoDB (Mongoose) storage adapter with warm connection reuse & zero N+1 queries!
+import { DEFAULT_ULAMA } from './memoryStorage.mjs';
 
 let cachedConnPromise = null;
 let cachedModels = null;
+let seeded = false;
 
 function getModels(mongoose) {
     if (cachedModels) return cachedModels;
@@ -101,6 +103,22 @@ function getModels(mongoose) {
 export async function createMongoStorage(mongoUri, mongooseInstance) {
     const mongoose = mongooseInstance || (await import('mongoose')).default;
 
+    async function seedIfEmpty({ Ulama }) {
+        if (seeded) return;
+        try {
+            const count = await Ulama.estimatedDocumentCount();
+            if (count === 0 && DEFAULT_ULAMA.length) {
+                // Drop the local-only string _id; let MongoDB generate ObjectIds.
+                const docs = DEFAULT_ULAMA.map(({ _id, ...rest }) => rest);
+                await Ulama.insertMany(docs);
+                console.log(`Seeded ${docs.length} default scholars into MongoDB`);
+            }
+            seeded = true;
+        } catch (err) {
+            console.error('MongoDB seed skipped:', err.message);
+        }
+    }
+
     async function ensureConnected() {
         if (mongoose.connection.readyState === 1) return getModels(mongoose);
         if (!cachedConnPromise) {
@@ -115,7 +133,9 @@ export async function createMongoStorage(mongoUri, mongooseInstance) {
                 });
         }
         await cachedConnPromise;
-        return getModels(mongoose);
+        const models = getModels(mongoose);
+        await seedIfEmpty(models);
+        return models;
     }
 
     async function findUlamaDoc(Ulama, idOrSlug) {
